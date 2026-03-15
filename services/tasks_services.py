@@ -28,3 +28,44 @@ def get_tasks(status: str | None = None) -> list[dict]:
     return [task for task in list_tasks if task["status"] == status]
 
 
+def get_task_by_id(task_id: int) -> dict | None:
+    return _tasks.get(task_id)
+
+
+def delete_task(task_id: int) -> bool:
+    if task_id not in _tasks:
+        return False
+
+    del _tasks[task_id]
+    return True
+
+
+def mark_done(task_id: int) :
+    task = _tasks.get(task_id)
+
+    if task is None:
+        return "not_found"
+    elif task["status"] == "done":
+        return "already_done"
+
+    task["status"] = "done"
+    return task
+
+def get_stats() -> dict:
+    tasks = list(_tasks.values())
+    total = len(tasks)
+    todo = 0
+    done = 0
+
+    for task in tasks:
+        if task["status"] == "done":
+            done += 1
+        else :
+            todo +=1
+
+
+    return {
+        "total": total,
+        "todo": todo,
+        "done": done,
+    }

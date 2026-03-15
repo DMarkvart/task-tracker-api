@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Black">
-    <option name="sdkName" value="Python 3.14 (Task_tracker_api_Self)" />
+    <option name="sdkName" value="Python 3.14 (Task_tracker_api_v2)" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.14 (Task_tracker_api_Self)" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.14 (Task_tracker_api_v2)" project-jdk-type="Python SDK" />
 </project>
