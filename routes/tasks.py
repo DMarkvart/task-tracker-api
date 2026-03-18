@@ -1,8 +1,7 @@
 from fastapi import APIRouter, status, HTTPException
 
-from services.tasks_services import create_task, get_tasks, get_task_by_id, delete_task, mark_done, get_stats
-from schemas.task import TaskCreate, TaskResponse, TaskStatus
-
+from services.tasks_services import create_task, get_tasks, get_task_by_id, delete_task, mark_done, get_stats, update_task
+from schemas.task import TaskCreate, TaskResponse, TaskStatus, TaskUpdate
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
@@ -18,10 +17,10 @@ def stats() -> dict:
 
 
 @router.get("", response_model=list[TaskResponse])
-async def get_all(status: TaskStatus| None = None) -> list[TaskResponse]:
+async def get_all(status_task: TaskStatus | None = None) -> list[dict]:
 
-    tasks = get_tasks(status.value if status is not None else None)
-    return [TaskResponse(**task) for task in tasks]
+    tasks = get_tasks(status_task.value if status_task is not None else None)
+    return [task for task in tasks]
 
 
 @router.get("/{task_id}", status_code=status.HTTP_200_OK,response_model=TaskResponse)
@@ -52,3 +51,16 @@ async def done(task_id: int) -> TaskResponse:
 
     return TaskResponse(**result)
 
+@router.patch("/{task_id}", response_model=TaskResponse)
+async def update(task_id: int, payload: TaskUpdate) -> TaskResponse:
+    data = payload.model_dump(exclude_none=True)
+
+    if not data:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Not fields to update.")
+
+    task = update_task(task_id, data)
+
+    if task is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="task not found for update.")
+
+    return TaskResponse(**task)

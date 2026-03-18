@@ -4,13 +4,30 @@
 
 ## Функционал
 
-- GET /health — проверка работы сервиса
-- POST /tasks — создать задачу
-- GET /tasks — получить список задач
-- GET /tasks/{id} — получить задачу по id
-- POST /tasks/{id}/done — отметить задачу как выполненную
-- DELETE /tasks/{id} — удалить задачу
-- GET /tasks/stats — получить статистику по задачам
+# Task Tracker API
+
+Simple backend API built with FastAPI.
+
+## Features
+
+- Create task
+- Get all tasks
+- Get task by id
+- Update task (PATCH)
+- Mark task as done
+- Delete task
+- Get stats
+
+## Tech
+
+- FastAPI
+- Pydantic
+- Pytest
+
+## Run
+
+```bash
+uvicorn main:app --reload
 
 ## Модель задачи
 

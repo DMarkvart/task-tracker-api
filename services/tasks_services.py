@@ -40,7 +40,7 @@ def delete_task(task_id: int) -> bool:
     return True
 
 
-def mark_done(task_id: int) :
+def mark_done(task_id: int):
     task = _tasks.get(task_id)
 
     if task is None:
@@ -51,6 +51,7 @@ def mark_done(task_id: int) :
     task["status"] = "done"
     return task
 
+
 def get_stats() -> dict:
     tasks = list(_tasks.values())
     total = len(tasks)
@@ -60,12 +61,27 @@ def get_stats() -> dict:
     for task in tasks:
         if task["status"] == "done":
             done += 1
-        else :
-            todo +=1
-
+        else:
+            todo += 1
 
     return {
         "total": total,
         "todo": todo,
         "done": done,
     }
+
+
+def update_task(task_id: int, payload: dict) -> dict | None:
+    task = _tasks.get(task_id)
+
+    if task is None:
+        return None
+
+    if "title" in payload:
+        task["title"] = payload["title"]
+
+    if "priority" in payload:
+        task["priority"] = payload["priority"]
+
+
+    return task
