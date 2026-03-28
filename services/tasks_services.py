@@ -1,12 +1,15 @@
+from storage.tasks_storage import create_task_db
+
 _tasks: dict[int, dict] = {}
 _task_id = 1
 
 
 def create_task(payload: dict) -> dict:
-    global _task_id, _tasks
-
-    task_id = _task_id
-    _task_id = _task_id + 1
+    task_id = create_task_db(
+        title=payload["title"],
+        priority=payload["priority"],
+        status="todo"
+    )
 
     task = {
         "id": task_id,
@@ -14,8 +17,6 @@ def create_task(payload: dict) -> dict:
         "priority": payload["priority"],
         "status": "todo"
     }
-
-    _tasks[task_id] = task
 
     return task
 
@@ -82,6 +83,5 @@ def update_task(task_id: int, payload: dict) -> dict | None:
 
     if "priority" in payload:
         task["priority"] = payload["priority"]
-
 
     return task
