@@ -1,4 +1,8 @@
-from storage.tasks_storage import create_task_db
+from storage.tasks_storage import (create_task_db,
+                                   get_all_tasks_db, get_task_by_id_db,
+                                   delete_task_by_id_db,
+                                   mark_task_done_db,
+                                   get_tasks_stats_db)
 
 _tasks: dict[int, dict] = {}
 _task_id = 1
@@ -21,55 +25,24 @@ def create_task(payload: dict) -> dict:
     return task
 
 
-def get_tasks(status: str | None = None) -> list[dict]:
-    list_tasks = list(_tasks.values())
-    if status is None:
-        return list_tasks
-
-    return [task for task in list_tasks if task["status"] == status]
+def get_tasks() -> list[dict]:
+    return get_all_tasks_db()
 
 
 def get_task_by_id(task_id: int) -> dict | None:
-    return _tasks.get(task_id)
+    return get_task_by_id_db(task_id)
 
 
 def delete_task(task_id: int) -> bool:
-    if task_id not in _tasks:
-        return False
-
-    del _tasks[task_id]
-    return True
+    return delete_task_by_id_db(task_id)
 
 
-def mark_done(task_id: int):
-    task = _tasks.get(task_id)
-
-    if task is None:
-        return "not_found"
-    elif task["status"] == "done":
-        return "already_done"
-
-    task["status"] = "done"
-    return task
+def mark_done(task_id: int) -> dict | None:
+    return mark_task_done_db(task_id)
 
 
 def get_stats() -> dict:
-    tasks = list(_tasks.values())
-    total = len(tasks)
-    todo = 0
-    done = 0
-
-    for task in tasks:
-        if task["status"] == "done":
-            done += 1
-        else:
-            todo += 1
-
-    return {
-        "total": total,
-        "todo": todo,
-        "done": done,
-    }
+    return get_tasks_stats_db()
 
 
 def update_task(task_id: int, payload: dict) -> dict | None:

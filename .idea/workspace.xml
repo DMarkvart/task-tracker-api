@@ -4,12 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="91a0c25a-66ec-4aa9-aa49-5523992de3d1" name="Changes" comment="ad all features">
+    <list default="true" id="91a0c25a-66ec-4aa9-aa49-5523992de3d1" name="Changes" comment="add sqlight get all ? create">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/tasks.py" beforeDir="false" afterPath="$PROJECT_DIR$/routes/tasks.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/tasks_services.py" beforeDir="false" afterPath="$PROJECT_DIR$/services/tasks_services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_task_tracker_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_task_tracker_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/validators/status_validate.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/validators/tasks_validate.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storage/tasks_storage.py" beforeDir="false" afterPath="$PROJECT_DIR$/storage/tasks_storage.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tasks.db" beforeDir="false" afterPath="$PROJECT_DIR$/tasks.db" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,6 +45,8 @@
     "Python tests.Python tests in test_task_tracker_api.py.executor": "Run",
     "Python.db_demo.executor": "Run",
     "Python.main.executor": "Run",
+    "Python.tasks.executor": "Run",
+    "Python.tasks_services.executor": "Run",
     "Python.tasks_storage.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -95,12 +98,40 @@
       <option name="project" value="LOCAL" />
       <updated>1773867867869</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="add sqlight get all ? create">
+      <option name="closed" value="true" />
+      <created>1774725928331</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1774725928331</updated>
+    </task>
+    <task id="LOCAL-00005" summary="add sqlight get all ? create">
+      <option name="closed" value="true" />
+      <created>1774725935420</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1774725935420</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="ad all pydantic" />
     <MESSAGE value="ad all features" />
-    <option name="LAST_COMMIT_MESSAGE" value="ad all features" />
+    <MESSAGE value="add sqlight get all ? create" />
+    <option name="LAST_COMMIT_MESSAGE" value="add sqlight get all ? create" />
   </component>
 </project>

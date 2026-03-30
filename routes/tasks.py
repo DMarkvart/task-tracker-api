@@ -1,15 +1,18 @@
 from fastapi import APIRouter, status, HTTPException
 
-from services.tasks_services import create_task, get_tasks, get_task_by_id, delete_task, mark_done, get_stats, update_task
+from services.tasks_services import create_task, get_tasks, get_task_by_id, delete_task, mark_done, get_stats, \
+    update_task
 from schemas.task import TaskCreate, TaskResponse, TaskStatus, TaskUpdate
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
+
 @router.post("", status_code=status.HTTP_201_CREATED, response_model=TaskResponse)
 async def create(payload: TaskCreate) -> TaskResponse:
-    task= create_task({"title":payload.title, "priority":payload.priority})
+    task = create_task({"title": payload.title, "priority": payload.priority})
 
     return TaskResponse(**task)
+
 
 @router.get("/stats", status_code=status.HTTP_200_OK)
 def stats() -> dict:
@@ -17,13 +20,11 @@ def stats() -> dict:
 
 
 @router.get("", response_model=list[TaskResponse])
-async def get_all(status_task: TaskStatus | None = None) -> list[dict]:
-
-    tasks = get_tasks(status_task.value if status_task is not None else None)
-    return [task for task in tasks]
+async def get_all() -> list[dict]:
+    return get_tasks()
 
 
-@router.get("/{task_id}", status_code=status.HTTP_200_OK,response_model=TaskResponse)
+@router.get("/{task_id}", status_code=status.HTTP_200_OK, response_model=TaskResponse)
 async def get_one(task_id: int) -> TaskResponse:
     task = get_task_by_id(task_id)
     if task is None:
@@ -44,12 +45,11 @@ async def delete_one(task_id: int) -> None:
 @router.post("/{task_id}/done", response_model=TaskResponse)
 async def done(task_id: int) -> TaskResponse:
     result = mark_done(task_id)
-    if result == "not_found":
+    if result is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="task not found.")
-    if result == "already_done":
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="task is already done.")
 
-    return TaskResponse(**result)
+    return result
+
 
 @router.patch("/{task_id}", response_model=TaskResponse)
 async def update(task_id: int, payload: TaskUpdate) -> TaskResponse:
